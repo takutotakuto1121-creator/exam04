@@ -53,3 +53,36 @@ Edge cases to handle:
 - All duplicate elements: preserve all instances
 - Negative numbers: handle correctly in sort order
 """
+
+def sort(list: list[int]):
+    for i in range(len(list)):
+        for j in range(len(list)):
+            if list[i] < list[j]:
+                tmp = list[j]
+                list[j] = list[i]
+                list[i] = tmp
+    return list
+
+
+def merge_sorted_lists(lists: list[list[int]]) -> list[int]:
+    result = []
+    for part in lists:
+        result += part
+        # print(result)
+    return sort(result)
+
+
+if __name__ == "__main__":
+    tests = [
+        ([[1, 3, 5], [2, 4, 6]]),
+        ([[1, 5, 9], [2, 3, 8], [4, 6, 7]]),
+        ([[5], [1, 3], [2, 4]]),
+        ([[1, 1, 2], [2, 3, 3]]),
+        ([[], [1, 2, 3]]),
+        ([]),
+        ([[-5, -1, 0], [-3, 2, 4]]),
+        ([[10], [10], [10]])
+    ]
+
+    for a in tests:
+        print(merge_sorted_lists(a))
