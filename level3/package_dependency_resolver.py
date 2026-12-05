@@ -87,3 +87,90 @@ packages = json.loads(
 result = package_dependency_resolver(packages)
 print(' '.join(result))  # Output: driver database app
 """
+
+def alphabet_sort(queue):
+    return sorted(queue)
+
+def popleft(queue):
+    if len(queue) >= 2:
+        result = queue[0]
+        queue = queue[1:]
+        return (result, queue)
+    elif len(queue) == 1:
+        result = queue[0]
+        queue = []
+        return (result, queue)
+    else:
+        return (None, None)
+
+def package_dependency_resolver(
+    packages: dict[str, list[str]]) -> list[str]:
+
+    queue = []
+    visited = []
+    result = []
+
+    for k, v in packages.items():
+        cost = 0
+        for part in v:
+            if part not in packages.keys():
+                pass
+            elif part not in result:
+                cost += 1
+        if cost == 0:
+            queue.append(k)
+
+    # print(queue)
+
+    queue = alphabet_sort(queue)
+    while queue:
+        curr, queue = popleft(queue)
+        result.append(curr)
+        visited.append(curr)
+        new = []
+        for k, v in packages.items():
+            cost = 0
+
+            for part in v:
+                if part not in packages.keys():
+                    pass
+                elif part not in result:
+                    cost += 1
+
+            if cost == 0 and k not in visited and k not in queue and k != curr:
+                new += [k]
+
+        queue += alphabet_sort(new)
+
+    if len(result) != len(packages):
+        return []
+    return result
+
+
+if __name__ == "__main__":
+    tests = [
+        ({"app": ["database"],
+        "database": ["driver"],
+        "driver": []}),
+        ({
+    "A": [],
+    "B": ["A"],
+    "C": ["A", "B"]
+}),
+({
+    "X": ["Y"],
+    "Y": ["X"]
+}),
+({
+    "web": [],
+    "api": [],
+    "frontend": ["web"],
+    "backend": ["api"]
+}),
+
+    ]
+    for a in tests:
+        print(package_dependency_resolver(a))
+
+    # list = [1, 2, 3]
+    # print(popleft(list))
