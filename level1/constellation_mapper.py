@@ -35,3 +35,33 @@ Output: ['*..', '...', '...']
 Input: constellation_mapper([(1, 0), (1, 1), (1, 2)], 3)
 Output: ['...', '***', '...']
 """
+
+def constellation_mapper(stars: list[tuple[int, int]], size: int) -> list[str]:
+    map = []
+    size_org = size
+    while size:
+        part = "." * size_org
+        map.append(part)
+        size -= 1
+    # print(map)
+
+    for star in stars:
+        y, x = star
+        for i, part in enumerate(map):
+            if i == y:
+                if 0 <= x < len(part):
+                    map[y] = map[y][:x] + "*" + map[y][x+1:]
+    return map
+
+if __name__ == "__main__":
+    tests = [
+        ([(0, 0), (1, 1), (2, 2)], 3),
+        ([(1, 1), (0, 1), (2, 1), (1, 0), (1, 2)], 3),
+        ([], 2),
+        ([(0, 0), (0, 0), (1, 1)], 2),
+        ([(0, 0), (5, 5)], 3),
+        ([(1, 0), (1, 1), (1, 2)], 3)
+    ]
+
+    for a, b in tests:
+        print(constellation_mapper(a, b))
